@@ -2,12 +2,16 @@ import {
   Column,
   Entity,
   JoinColumn,
-  ManyToMany,
   ManyToOne,
   PrimaryGeneratedColumn,
 } from "typeorm";
-import { Order } from "./Order";
 import { Category } from "./Category";
+
+export enum TaxCategory {
+  TAXABLE = "taxable",
+  EXEMPT = "exempt",
+  EXCLUDED = "excluded",
+}
 
 @Entity({ name: "products" })
 export class Product {
@@ -22,6 +26,13 @@ export class Product {
 
   @Column()
   price: number;
+
+  @Column({
+  type: "enum",
+  enum: TaxCategory,
+  default: TaxCategory.TAXABLE,
+})
+taxCategory: TaxCategory;
 
   @Column()
   stock: number;
