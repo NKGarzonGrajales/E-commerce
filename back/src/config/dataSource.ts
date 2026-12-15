@@ -14,10 +14,10 @@ export const AppDataSource = new DataSource({
   username: DB_USER,
   password: DB_PASSWORD,
   database: DB_NAME,
-  synchronize: true,
+  synchronize: false,
   //dropSchema: true,
   logging: false,
   entities: [User, Credential, Order, OrderItem, Product, Category],
   subscribers: [],
-  migrations: [],
+  migrations: ["src/migrations/*.ts"],
 });

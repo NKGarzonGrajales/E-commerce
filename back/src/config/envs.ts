@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-import { get } from "http";
+
 dotenv.config();
 
 const getRequiredEnv = (name: string): string => {

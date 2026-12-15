@@ -44,8 +44,14 @@ describe("findValidTRM", () => {
 describe("getTRM", () => {
   const mockFetch = jest.spyOn(global, "fetch");
 
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date("2026-11-10T12:00:00-05:00"));
+  });
+
   afterEach(() => {
     mockFetch.mockReset();
+    jest.useRealTimers();
   });
 
   afterAll(() => {
