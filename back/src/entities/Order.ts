@@ -19,20 +19,49 @@ export enum OrderStatus {
   REFUNDED = "refunded",
 }
 
+export enum OrderCurrency {
+  USD = "USD",
+  COP = "COP",
+}
+
 @Entity({ name: "orders" })
 export class Order {
   @PrimaryGeneratedColumn()
   id: number;
 
-@Column({
+  @Column({
   type: "enum",
   enum: OrderStatus,
   default: OrderStatus.PENDING,
 })
-status: OrderStatus;
+  status: OrderStatus;
 
   @Column()
   date: Date;
+
+    @Column({
+    type: "enum",
+    enum: OrderCurrency,
+  })
+  currency: OrderCurrency;
+
+  @Column({ type: "decimal", precision: 12, scale: 4 })
+  exchangeRate: number;
+
+  @Column({ type: "decimal", precision: 12, scale: 2 })
+  subtotalUSD: number;
+
+  @Column({ type: "decimal", precision: 12, scale: 2 })
+  subtotal: number;
+
+  @Column({ type: "decimal", precision: 12, scale: 2 })
+  taxTotal: number;
+
+  @Column({ type: "decimal", precision: 12, scale: 2 })
+  shippingCost: number;
+
+  @Column({ type: "decimal", precision: 12, scale: 2 })
+  total: number;
 
   @ManyToOne(() => User, (user) => user.orders)
   @JoinColumn({ name: "userId" })
